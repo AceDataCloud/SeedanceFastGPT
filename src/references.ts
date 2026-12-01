@@ -1,5 +1,5 @@
 import z from 'zod';
-const httpsUrl = z.string().url().startsWith('https://');
+const httpsUrl = z.string().url().startsWith('https://').meta({ format: 'uri' });
 export const referenceInputs = {
   firstFrameUrl: httpsUrl.optional().meta({ title: 'First frame image URL' }),
   lastFrameUrl: httpsUrl.optional().meta({ title: 'Last frame image URL' }),
