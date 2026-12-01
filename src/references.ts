@@ -3,9 +3,9 @@ const httpsUrl = z.string().url().startsWith('https://');
 export const referenceInputs = {
   firstFrameUrl: httpsUrl.optional().meta({ title: 'First frame image URL' }),
   lastFrameUrl: httpsUrl.optional().meta({ title: 'Last frame image URL' }),
-  referenceImageUrls: z.array(httpsUrl).min(1).optional().meta({ title: 'Reference image URLs' }),
-  referenceVideoUrls: z.array(httpsUrl).min(1).optional().meta({ title: 'Reference video URLs' }),
-  referenceAudioUrls: z.array(httpsUrl).min(1).optional().meta({ title: 'Reference audio URLs' })
+  referenceImageUrls: z.array(httpsUrl).min(1).max(30).optional().meta({ title: 'Reference image URLs' }),
+  referenceVideoUrls: z.array(httpsUrl).min(1).max(10).optional().meta({ title: 'Reference video URLs' }),
+  referenceAudioUrls: z.array(httpsUrl).min(1).max(10).optional().meta({ title: 'Reference audio URLs' })
 };
 const schema = z.object(referenceInputs);
 export type ReferenceInput = z.input<typeof schema>;
