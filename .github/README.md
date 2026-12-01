@@ -21,7 +21,7 @@ The Model field lists the current published models in its help text and still ac
 
 Use FastGPT 4.15 or later. This service is not listed in the official Marketplace yet. When approved, search for **Seedance by Ace Data Cloud** and verify the author is **Ace Data Cloud**.
 
-For a current administrator installation, download the [published .pkg and checksum](https://github.com/AceDataCloud/SeedanceFastGPT/releases/tag/v0.2.2). A system administrator can upload it through plugin management. A **team administrator or owner** can also upload/confirm a .pkg in **Tools → Add plugin → Upload plugin** if the system administrator has enabled **team plugin uploads**. That switch also controls team Marketplace installation; an ordinary team member cannot install plugins. Team and system installations use separate credentials.
+For a current administrator installation, download the [published .pkg and checksum](https://github.com/AceDataCloud/SeedanceFastGPT/releases/latest). A system administrator can upload it through plugin management. A **team administrator or owner** can also upload/confirm a .pkg in **Tools → Add plugin → Upload plugin** if the system administrator has enabled **team plugin uploads**. That switch also controls team Marketplace installation; an ordinary team member cannot install plugins. Team and system installations use separate credentials.
 
 This is the [current official team-installation mechanism](https://github.com/labring/FastGPT/blob/main/document/content/plugin/team-installation.mdx), read on 2026-10-19. Availability on a particular Cloud workspace depends on its plan, current version, enabled features and your role; do not create another account merely because an upload control is missing. Ask that workspace's administrator which existing role/setting applies. A local/team upload is private to that installation/team and does not establish public Marketplace listing.
 
@@ -103,4 +103,4 @@ The plugin sends the selected inputs and token to api.acedata.cloud. Calls follo
 
 ## Screenshot scope
 
-FastGPT screenshots below/above are real self-hosted FastGPT 4.15.8 test captures from 2026-10-09. They show the earlier display names and plugin 0.1.0. Current 0.2.2 service-first names and Marketplace installation are not established by those historical images.
+FastGPT screenshots below/above are real self-hosted FastGPT 4.15.8 test captures from 2026-10-09. They show the earlier display names and plugin 0.1.0. The historical images show that earlier installation and query.
