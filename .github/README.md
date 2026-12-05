@@ -4,11 +4,11 @@
 
 This independent plugin is maintained by **Ace Data Cloud** and uses your Ace application API token. It integrates Seedance; it is not an official Seedance or FastGPT plugin.
 
-Generate Seedance video and retrieve the result in a FastGPT workflow. [简体中文](README_zh_CN.md) · [Current pricing](https://platform.acedata.cloud/models?utm_source=github&utm_medium=referral&utm_campaign=evergreen&utm_content=seedancefastgpt_readme_pricing)
+Generate Seedance video and retrieve the result in a FastGPT workflow. [简体中文](../README_zh_CN.md) · [Current pricing](https://platform.acedata.cloud/models?utm_source=github)
 
 ## Model and reference inputs
 
-Use First frame image URL for image-to-video models; an optional Last frame image URL requires a first frame. Seedance 2.x/2.5 reference images, videos and audio have separate URL lists and are forwarded as their documented content types and roles. Select references supported by the chosen model.
+Use First frame image URL for image-to-video models; an optional Last frame image URL requires a first frame. Seedance 2.x/2.5 reference images, videos and audio have separate URL lists and are forwarded as their documented content types and roles. The lists accept at most 30 images, 10 videos and 10 audio clips; the selected model may have lower limits. Select references supported by the chosen model.
 
 The Model field lists the current published models in its help text and still accepts exact model IDs as free text. Its catalog is generated from the public API contract. A daily workflow proposes a draft source update; it never publishes a package or runs generation. Review and release are separate. Existing tool IDs, text-generation defaults and task lookup behavior are preserved. No paid model execution was performed for this update.
 
@@ -17,21 +17,21 @@ The Model field lists the current published models in its help text and still ac
 
 ### 1. Install
 
-[Official FastGPT plugin Marketplace](https://cloud.fastgpt.io/config/tool/marketplace) · [Current listing review](https://github.com/labring/fastgpt-community-plugins/pull/75). This candidate is not listed yet; the review link is not an install button.
+[FastGPT plugin Marketplace](https://cloud.fastgpt.io/config/tool/marketplace) · [Community listing review](https://github.com/labring/fastgpt-community-plugins/pull/75). The review link is not an install button.
 
-Use FastGPT 4.15 or later. This service is not listed in the official Marketplace yet. When approved, search for **Seedance by Ace Data Cloud** and verify the author is **Ace Data Cloud**.
+Use FastGPT 4.15 or later. Search the Marketplace for **Seedance by Ace Data Cloud** and verify the author is **Ace Data Cloud**. Use version 0.2.8 or later so the documented generation defaults are applied. If the Marketplace still supplies an older version, an eligible administrator can install the published package below.
 
 For a current administrator installation, download the [published .pkg and checksum](https://github.com/AceDataCloud/SeedanceFastGPT/releases/latest). A system administrator can upload it through plugin management. A **team administrator or owner** can also upload/confirm a .pkg in **Tools → Add plugin → Upload plugin** if the system administrator has enabled **team plugin uploads**. That switch also controls team Marketplace installation; an ordinary team member cannot install plugins. Team and system installations use separate credentials.
 
 This is the [current official team-installation mechanism](https://github.com/labring/FastGPT/blob/main/document/content/plugin/team-installation.mdx), read on 2026-10-19. Availability on a particular Cloud workspace depends on its plan, current version, enabled features and your role; do not create another account merely because an upload control is missing. Ask that workspace's administrator which existing role/setting applies. A local/team upload is private to that installation/team and does not establish public Marketplace listing.
 
-Third-party provider listing requires a separate cooperation application under the [maintainer's current guidance](https://github.com/labring/FastGPT/pull/8017#issuecomment-6257574098). Published GitHub packages are not an endorsement or official market admission.
+The community tool listing is separate from a native third-party provider listing, which requires a separate cooperation application under the [maintainer's guidance](https://github.com/labring/FastGPT/pull/8017#issuecomment-6257574098). A GitHub package is not an endorsement by FastGPT.
 
 ### 2. Get an API key
 
 New account? Register and sign in first. Open **General Application** in Applications. This token belongs to Ace Data Cloud, not your FastGPT login.
 
-Sign in to [Ace Data Cloud → Applications](https://platform.acedata.cloud/console/applications?utm_source=github&utm_medium=referral&utm_campaign=evergreen&utm_content=seedancefastgpt_readme_api_key), open **General Application**, and confirm **Seedance** access, balance, and current price. Copy the key using icon **1** below; or select **2 Manage Keys → Create** for a separate FastGPT key. If **Allowed APIs** is enabled, include both /seedance/videos and /seedance/tasks. In the FastGPT plugin configuration, paste only the key into **Ace Data Cloud API key**, without Bearer or quotes.
+Sign in to [Ace Data Cloud → Applications](https://platform.acedata.cloud/console/applications?utm_source=github), open **General Application**, and confirm **Seedance** access, balance, and current price. Copy the key using icon **1** below; or select **2 Manage Keys → Create** for a separate FastGPT key. If **Allowed APIs** is enabled, include both /seedance/videos and /seedance/tasks. In the FastGPT plugin configuration, paste only the key into **Ace Data Cloud API key**, without Bearer or quotes.
 
 ![Actual Ace Data Cloud application screen with the key redacted](../assets/get-api-key-en.png)
 
@@ -99,8 +99,14 @@ Local secret files are ignored by Git. Do not publish them.
 | 429 | Wait and lower concurrency; never enable automatic paid generation retries. |
 | timeout / 5xx / failed | Inspect the original task and request history before resubmitting. Give support the task or trace ID, never your key. |
 
-The plugin sends the selected inputs and token to api.acedata.cloud. Calls follow [current pricing](https://platform.acedata.cloud/models?utm_source=github&utm_medium=referral&utm_campaign=evergreen&utm_content=seedancefastgpt_readme_pricing). [Privacy](../PRIVACY.md) · [Source and support](https://github.com/AceDataCloud/SeedanceFastGPT/issues).
+The plugin sends the selected inputs and token to api.acedata.cloud. Calls follow [current pricing](https://platform.acedata.cloud/models?utm_source=github). [Privacy](../PRIVACY.md) · [Source and support](https://github.com/AceDataCloud/SeedanceFastGPT/issues).
 
 ## Screenshot scope
 
 FastGPT screenshots below/above are real self-hosted FastGPT 4.15.8 test captures from 2026-10-09. They show the earlier display names and plugin 0.1.0. The historical images show that earlier installation and query.
+
+## Final results in 0.2.9
+
+The task tools return finished video links in `mediaUrls` and the API-reported length in `durationSeconds` when supplied. Pending tasks retain the original ID. A finished result without a video reports `missing_video`.
+
+For Seedance 2.0, include an image or video alongside reference audio. Seedance 2.5 also accepts an audio-only reference.
