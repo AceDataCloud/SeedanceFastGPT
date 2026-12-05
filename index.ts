@@ -100,7 +100,7 @@ const batchHandler = createToolHandler({
 export default defineToolSet({
   manifest: {
     pluginId: 'acedataSeedance',
-    version: '0.2.9',
+    version: '0.2.10',
     name: { en: 'Seedance by Ace Data Cloud', 'zh-CN': 'Seedance 视频 · Ace Data Cloud' },
     description: {
       en: 'Generate Seedance videos through Ace Data Cloud and retrieve completed video from the same task.',
