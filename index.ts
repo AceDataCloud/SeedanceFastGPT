@@ -10,7 +10,6 @@ import { referenceInputs } from './src/references.ts';
 import { MODEL_HELP } from './src/model-catalog.ts';
 
 import { submitGeneration, retrieveTask, retrieveTasks } from './src/client.ts';
-import type { TaskResult } from './src/client.ts';
 
 // Keep the published nullable JSON Schema shape for existing workflows.
 const creditValue = () => z.union([z.number(), z.null().describe('Not reported')]);
@@ -29,7 +28,9 @@ const outputSchema = z.object({
   status: z.enum(['pending', 'succeeded', 'failed']).meta({ title: 'Task status' } satisfies OutputSchemaMetaType),
   success: z.boolean().meta({ title: 'Succeeded' } satisfies OutputSchemaMetaType),
   mediaUrls: z.array(z.string()).meta({ title: 'Media URLs' } satisfies OutputSchemaMetaType),
-  costCredits: creditValue().meta({ title: 'Reported Credits' } satisfies OutputSchemaMetaType)
+  costCredits: creditValue().meta({ title: 'Reported Credits' } satisfies OutputSchemaMetaType),
+  durationSeconds: z.number().positive().optional().meta({ title: 'Delivered video duration (seconds)' } satisfies OutputSchemaMetaType),
+  errorCode: z.literal('missing_video').optional().meta({ title: 'Result error' } satisfies OutputSchemaMetaType)
 });
 
 const generateInput = z.object({
@@ -77,6 +78,8 @@ const batchOutputSchema = z.object({
     success: z.boolean(),
     mediaUrls: z.array(z.string()),
     costCredits: creditValue(),
+    durationSeconds: z.number().positive().optional(),
+    errorCode: z.literal('missing_video').optional(),
   })).meta({ title: 'Tasks' } satisfies OutputSchemaMetaType)
 });
 
@@ -97,13 +100,13 @@ const batchHandler = createToolHandler({
 export default defineToolSet({
   manifest: {
     pluginId: 'acedataSeedance',
-    version: '0.2.8',
+    version: '0.2.9',
     name: { en: 'Seedance by Ace Data Cloud', 'zh-CN': 'Seedance 视频 · Ace Data Cloud' },
     description: {
       en: 'Generate Seedance videos through Ace Data Cloud and retrieve completed video from the same task.',
       'zh-CN': '通过 Ace Data Cloud 生成 Seedance 视频，并查询同一任务的视频结果。'
     },
-    versionDescription: { en: 'Honor generation defaults in the FastGPT host', 'zh-CN': '兼容 FastGPT 宿主的生成默认值' },
+    versionDescription: { en: 'Verify completed Seedance videos and reference inputs', 'zh-CN': '核对 Seedance 成片和参考输入' },
     author: 'Ace Data Cloud',
     repoUrl: 'https://github.com/AceDataCloud/SeedanceFastGPT',
     tutorialUrl: 'https://github.com/AceDataCloud/SeedanceFastGPT#quick-start',

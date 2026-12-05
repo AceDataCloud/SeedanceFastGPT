@@ -86,3 +86,9 @@ pnpm exec fastgpt-plugin debug . --run --tool retrieveTask --input-file examples
 ## 截图范围
 
 FastGPT 截图为 2026-10-09 的自建 4.15.8 实例，显示旧名称和0.1.0插件。图片记录的是当时的安装和查询。
+
+## 0.2.9 成片结果
+
+任务查询在终态交付 `mediaUrls` 成片和 API 返回的 `durationSeconds` 实际时长。处理中继续查询原 ID。已完成却没有视频时显示 `missing_video`。
+
+Seedance 2.0 的参考音频需要配合图像或视频。2.5 支持纯音频参考。
