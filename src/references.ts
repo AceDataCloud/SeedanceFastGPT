@@ -13,6 +13,10 @@ export function referencePayload(input: ReferenceInput & { prompt: string; model
   const refs = schema.parse(input);
   if (refs.lastFrameUrl && !refs.firstFrameUrl) throw new Error('A last frame requires a first frame image.');
   if (input.model === 'doubao-seedance-1-0-lite-i2v-250428' && !refs.firstFrameUrl) throw new Error('This image-to-video model requires a first frame image.');
+  if (input.model.startsWith('doubao-seedance-2-0-') && refs.referenceAudioUrls &&
+      !refs.firstFrameUrl && !refs.referenceImageUrls && !refs.referenceVideoUrls) {
+    throw new Error('Seedance 2.0 needs a reference image or video alongside reference audio.');
+  }
   const content: Record<string, unknown>[] = [{ type: 'text', text: input.prompt }];
   if (refs.firstFrameUrl) content.push({ type: 'image_url', image_url: { url: refs.firstFrameUrl }, role: 'first_frame' });
   if (refs.lastFrameUrl) content.push({ type: 'image_url', image_url: { url: refs.lastFrameUrl }, role: 'last_frame' });

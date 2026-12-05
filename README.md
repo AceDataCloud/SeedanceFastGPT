@@ -102,3 +102,9 @@ The plugin sends the selected inputs and token to api.acedata.cloud. Calls follo
 ## Screenshot scope
 
 FastGPT screenshots below/above are real self-hosted FastGPT 4.15.8 test captures from 2026-10-09. They show the earlier display names and plugin 0.1.0. The historical images show that earlier installation and query.
+
+## Final results in 0.2.9
+
+The task tools return finished video links in `mediaUrls` and the API-reported length in `durationSeconds` when supplied. Pending tasks retain the original ID. A finished result without a video reports `missing_video`.
+
+For Seedance 2.0, include an image or video alongside reference audio. Seedance 2.5 also accepts an audio-only reference.

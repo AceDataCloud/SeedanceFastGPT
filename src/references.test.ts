@@ -49,3 +49,11 @@ test('rejects incomplete image-only or last-frame requests before transport', as
   await expect(capture({ lastFrameUrl: image })).rejects.toThrow('first frame');
   expect(fetch).not.toHaveBeenCalled();
 });
+
+test('2.0 audio-only fails before HTTP and 2.5 preserves the audio field', async () => {
+  await expect(capture({model:'doubao-seedance-2-0-mini-260615',referenceAudioUrls:[audio]}))
+    .rejects.toThrow('reference image or video');
+  expect(fetch).not.toHaveBeenCalled();
+  const body=await capture({model:'doubao-seedance-2-5-260628',referenceAudioUrls:[audio]});
+  expect(body.content.slice(1)).toEqual([{type:'audio_url',role:'reference_audio',audio_url:{url:audio}}]);
+});
