@@ -100,13 +100,13 @@ const batchHandler = createToolHandler({
 export default defineToolSet({
   manifest: {
     pluginId: 'acedataSeedance',
-    version: '0.2.10',
+    version: '0.2.11',
     name: { en: 'Seedance by Ace Data Cloud', 'zh-CN': 'Seedance 视频 · Ace Data Cloud' },
     description: {
       en: 'Generate Seedance videos through Ace Data Cloud and retrieve completed video from the same task.',
       'zh-CN': '通过 Ace Data Cloud 生成 Seedance 视频，并查询同一任务的视频结果。'
     },
-    versionDescription: { en: 'Verify completed Seedance videos and reference inputs', 'zh-CN': '核对 Seedance 成片和参考输入' },
+    versionDescription: { en: 'Update the API key setup guide', 'zh-CN': '更新 API Key 配置说明' },
     author: 'Ace Data Cloud',
     repoUrl: 'https://github.com/AceDataCloud/SeedanceFastGPT',
     tutorialUrl: 'https://github.com/AceDataCloud/SeedanceFastGPT#quick-start',
